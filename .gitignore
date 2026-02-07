@@ -1,0 +1,107 @@
+##############################
+# .NET / C#
+##############################
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+##############################
+# Visual Studio
+##############################
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.ide
+*.dbmdl
+*.jfm
+*.vcxproj.user
+
+##############################
+# Rider / JetBrains
+##############################
+.idea/
+*.sln.iml
+
+##############################
+# Blazor / ASP.NET Core
+##############################
+wwwroot/lib/
+wwwroot/dist/
+wwwroot/build/
+wwwroot/_framework/
+wwwroot/_content/
+
+##############################
+# NuGet
+##############################
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+##############################
+# Environment & Secrets
+##############################
+appsettings.Development.json
+appsettings.Local.json
+appsettings.Production.json
+secrets.json
+.env
+.env.*
+
+##############################
+# Publish output
+##############################
+publish/
+artifacts/
+
+##############################
+# Logs
+##############################
+logs/
+*.log
+
+##############################
+# OS files
+##############################
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+##############################
+# Test results
+##############################
+TestResults/
+
+##############################
+# Coverage
+##############################
+coverage/
+*.coverage
+*.coveragexml
+
+##############################
+# Node / Frontend (if used)
+##############################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+##############################
+# Temporary files
+##############################
+*.tmp
+*.temp
+*.swp
+*.bak

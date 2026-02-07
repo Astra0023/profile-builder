@@ -1,0 +1,75 @@
+﻿@page "/skill"
+@inherits IndexBase
+
+<div class="d-flex justify-content-between align-items-center mb-2 mt-5">
+    <h1>Skills</h1>
+    <button type="button" class="btn btn-success" data-bs-target="#AddEditSkillModal" data-bs-toggle="modal" @onclick='() => SetDescription("Add")'>Add Skill</button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th scope="col" style="width: 10%;">Id</th>
+                <th scope="col" style="width: 30%;">Name</th>
+                <th scope="col" style="width: 60%;">Description</th>
+                <th scope="col" style="width: 60%;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var skill in skills)
+            {
+                <tr>
+                    <th>@skill.Id</th>
+                    <th>@skill.Name</th>
+                    <th>@skill.Description</th>
+                    <th class="d-flex gap-2">
+                        <button type="button" @onclick="() => EditSkill(skill)" class="btn btn-sm btn-primary">Edit</button>
+                        <button type="button" @onclick="() => DeleteSkill(skill)" class="btn btn-sm btn-danger">Delete</button>
+                    </th>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="AddEditSkillModal" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true" aria-labelledby="AddEditSkillModalLabel" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <EditForm Model="@newSkill" OnValidSubmit="HandleAddEdit">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" />
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@isAddEdit Skill</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @onclick="ResetForm"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="skillName" class="form-label">Name</label>
+                            <InputText id="skillName" @bind-Value="newSkill.Name" class="form-control" placeholder="Enter skill name" />
+                            @if (!string.IsNullOrEmpty(errorMessage))
+                            {
+                                <div class="text-danger mt-1">@errorMessage</div>
+                            }
+                        </div>
+                        <div class="col-12">
+                            <label for="skillDescription" class="form-label">Description</label>
+                            <InputTextArea id="skillDescription" @bind-Value="newSkill.Description" class="form-control" placeholder="Enter description" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @onclick="ResetForm">Close</button>
+                </div>
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+<ConfirmDialog 
+    newSkill="newSkill"
+    closedDialog="ClosedDialog"
+/>
